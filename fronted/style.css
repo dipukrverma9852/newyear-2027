@@ -31,7 +31,6 @@ body {
   pointer-events: none;
 }
 
-/* Dark overlay so text is readable */
 .bg-overlay {
   position: fixed;
   top: 0;
@@ -47,7 +46,6 @@ body {
   pointer-events: none;
 }
 
-/* Fallback fireworks canvas (if video missing) */
 #fireworksCanvas {
   position: fixed;
   top: 0;
@@ -58,20 +56,12 @@ body {
   pointer-events: none;
 }
 
-/* Make sure content sits above bg */
 header, main, footer {
   position: relative;
   z-index: 1;
 }
 
 h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; }
-
-.gradient-text {
-  background: linear-gradient(135deg, #ffd966 0%, #ffb347 40%, #ff8c42 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
 
@@ -115,55 +105,83 @@ nav a:hover { opacity: 1; color: #ffd966; }
 /* ===== HERO ===== */
 .hero { padding: 5rem 0 4rem; text-align: center; }
 
-/* ===== 3D ROTATING TITLE ===== */
+/* ===== 3D TITLE WRAPPER ===== */
 .title-3d-wrap {
   perspective: 1200px;
   margin-bottom: 1.5rem;
   display: inline-block;
 }
 
-.title-3d {
+/* ===== "HAPPY NEW YEAR" — Sirf color auto change ===== */
+.title-hny {
   font-size: clamp(2.5rem, 8vw, 5.5rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  transform-style: preserve-3d;
-  animation: rotate3D 8s ease-in-out infinite;
-  background: linear-gradient(135deg, #ffd966 0%, #ffb347 40%, #ff8c42 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffd966;
   text-shadow:
-    1px 1px 0 #ff8c42,
-    2px 2px 0 #e07a2f,
-    3px 3px 0 #c9661c,
-    4px 4px 0 #b2520c,
-    6px 6px 15px rgba(0, 0, 0, 0.6);
-  filter: drop-shadow(0 0 30px rgba(255, 179, 71, 0.4));
+    1px 1px 0 rgba(0, 0, 0, 0.4),
+    2px 2px 0 rgba(0, 0, 0, 0.35),
+    0 0 30px currentColor;
+  animation: colorChangeHNY 6s linear infinite;
+  display: block;
+  margin-bottom: 0.2rem;
 }
 
-/* 270° rotation animation */
-@keyframes rotate3D {
+/* ===== "2027" — Sirf rotate + color auto change ===== */
+.title-year {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffd966;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  text-shadow:
+    2px 2px 0 rgba(0, 0, 0, 0.5),
+    3px 3px 0 rgba(0, 0, 0, 0.4),
+    4px 4px 0 rgba(0, 0, 0, 0.3),
+    0 0 35px currentColor;
+  animation:
+    rotate270 6s ease-in-out infinite,
+    colorChangeYear 5s linear infinite;
+}
+
+/* ---- Color auto-change animations ---- */
+@keyframes colorChangeHNY {
+  0%   { color: #ffd966; }
+  20%  { color: #ff8c42; }
+  40%  { color: #ff5e5e; }
+  60%  { color: #ff6ec7; }
+  80%  { color: #7dd3ff; }
+  100% { color: #ffd966; }
+}
+
+@keyframes colorChangeYear {
+  0%   { color: #ffd966; }
+  25%  { color: #ffb347; }
+  50%  { color: #c084fc; }
+  75%  { color: #7dd3ff; }
+  100% { color: #ffd966; }
+}
+
+/* ---- 2027 rotate 270° (and smoothly loop) ---- */
+@keyframes rotate270 {
   0% {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(0);
+    transform: rotateY(0deg);
   }
-  25% {
-    transform: rotateY(90deg) rotateX(5deg) translateZ(30px);
-  }
-  50% {
-    transform: rotateY(180deg) rotateX(0deg) translateZ(0);
-  }
-  75% {
-    transform: rotateY(270deg) rotateX(-5deg) translateZ(30px);
+  60% {
+    transform: rotateY(270deg);
   }
   100% {
-    transform: rotateY(360deg) rotateX(0deg) translateZ(0);
+    transform: rotateY(270deg);
   }
 }
 
-/* Pause rotation on hover (fun interaction) */
-.title-3d:hover {
-  animation-play-state: paused;
+/* Pause rotation on hover */
+.title-year:hover {
+  animation-play-state: paused, running;
 }
 
 .year-badge {
@@ -243,7 +261,7 @@ nav a:hover { opacity: 1; color: #ffd966; }
 .wish-card h3 { font-size: 1.3rem; margin-bottom: 0.6rem; color: #ffd966; }
 .wish-card p { color: rgba(255, 255, 255, 0.8); font-size: 0.98rem; }
 
-/* ===== FORM (wish.html) ===== */
+/* ===== FORM ===== */
 .form-section { padding: 3rem 0 5rem; max-width: 600px; margin: 0 auto; }
 
 .form-group {
@@ -333,5 +351,6 @@ footer {
   .hero { padding: 3rem 0 2rem; }
   .hero p { font-size: 1.1rem; }
   .detail-card { padding: 1.8rem; }
-  .title-3d { font-size: clamp(2rem, 12vw, 3.5rem); }
+  .title-hny { font-size: clamp(2rem, 10vw, 3.5rem); }
+  .title-year { font-size: clamp(2.5rem, 14vw, 4.5rem); }
 }
