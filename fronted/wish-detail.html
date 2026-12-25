@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wish Detail — Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🔥 BACKGROUND VIDEO -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="fireworks.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span>✨</span> NY2027</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#wishes">Wishes</a>
+        <a href="wish.html">Send Wish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="detail-section container">
+      <a href="index.html#wishes" class="back-link">← Back to Wishes</a>
+      <div class="detail-card" id="detailCard"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 New Year Wishes. Built with ❤️ for a brighter year ahead.</p>
+    </div>
+  </footer>
+
+  <script src="wishes.js"></script>
+  <script src="fireworks.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const wish = getWishById(id);
+    const card = document.getElementById('detailCard');
+
+    if (wish) {
+      card.innerHTML = `
+        <span class="emoji">${wish.emoji}</span>
+        <h1>${wish.title}</h1>
+        <p>${wish.full}</p>
+      `;
+    } else {
+      card.innerHTML = `
+        <span class="emoji">🤔</span>
+        <h1>Wish Not Found</h1>
+        <p>Ye wish exist nahi karti. Home page par wapas jaakar koi aur wish choose karein.</p>
+      `;
+    }
+  </script>
+</body>
+</html>

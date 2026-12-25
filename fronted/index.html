@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 — Wish Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🔥 BACKGROUND VIDEO -->
+  <video class="bg-video" autoplay muted loop playsinline id="bgVideo">
+    <source src="fireworks.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span>✨</span> NY2027</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#wishes">Wishes</a>
+        <a href="wish.html">Send Wish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="year-badge">🎉 2027 🎉</div>
+
+      <!-- 3D ROTATING TITLE -->
+      <div class="title-3d-wrap">
+        <h1 class="title-3d">
+          Happy New Year<br>2027
+        </h1>
+      </div>
+
+      <p>May this year bring you endless joy, success, and unforgettable moments. Let's make it extraordinary!</p>
+      <a href="wish.html" class="wish-button" style="display:inline-block;text-decoration:none;">Send a Wish ✨</a>
+    </section>
+
+    <!-- WISHES GRID -->
+    <section class="wishes-section container" id="wishes">
+      <div class="section-title">
+        <span>🌟</span>
+        <h2>Wishes for 2027</h2>
+      </div>
+      <div class="wish-grid" id="wishGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 New Year Wishes. Built with ❤️ for a brighter year ahead.</p>
+    </div>
+  </footer>
+
+  <script src="wishes.js"></script>
+  <script src="fireworks.js"></script>
+  <script>
+    // Render wish cards
+    const wishes = getDefaultWishes();
+    const grid = document.getElementById('wishGrid');
+    wishes.forEach((wish) => {
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.innerHTML = `
+        <span class="emoji">${wish.emoji}</span>
+        <h3>${wish.title}</h3>
+        <p>${wish.short}</p>
+      `;
+      card.addEventListener('click', () => {
+        window.location.href = `wish-detail.html?id=${wish.id}`;
+      });
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

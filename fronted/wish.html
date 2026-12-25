@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send a Wish — Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🔥 BACKGROUND VIDEO -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="fireworks.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span>✨</span> NY2027</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#wishes">Wishes</a>
+        <a href="wish.html">Send Wish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+
+      <!-- 3D rotating title -->
+      <div class="title-3d-wrap">
+        <h1 class="title-3d" style="font-size:clamp(2rem,6vw,3.5rem);">
+          Send Your Wish
+        </h1>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.8);margin-bottom:2rem;text-shadow:0 2px 8px rgba(0,0,0,0.5);">
+        Apna naam aur message likhein — hum aapka wish receive karenge! 🎉
+      </p>
+
+      <div class="success-box" id="successBox">
+        ✅ Aapka wish successfully bhej diya gaya! Dhanyavaad 🎊
+      </div>
+
+      <form id="wishForm">
+        <div class="form-group">
+          <label for="senderName">Your Name *</label>
+          <input type="text" id="senderName" placeholder="e.g. Rahul Sharma" maxlength="50" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senderEmail">Your Email (optional)</label>
+          <input type="email" id="senderEmail" placeholder="e.g. rahul@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="wishEmoji">Pick an Emoji</label>
+          <select id="wishEmoji">
+            <option value="🎉">🎉 Celebration</option>
+            <option value="🎆">🎆 Fireworks</option>
+            <option value="✨">✨ Sparkles</option>
+            <option value="🥂">🥂 Cheers</option>
+            <option value="🎊">🎊 Confetti</option>
+            <option value="🌟">🌟 Star</option>
+            <option value="❤️">❤️ Love</option>
+            <option value="🚀">🚀 Rocket</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="wishMessage">Your Message *</label>
+          <textarea id="wishMessage" placeholder="Write your New Year 2027 wish..." maxlength="300" required></textarea>
+        </div>
+
+        <button type="submit" class="wish-button" style="width:100%;">Send Wish 🎊</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 New Year Wishes. Built with ❤️ for a brighter year ahead.</p>
+    </div>
+  </footer>
+
+  <script src="fireworks.js"></script>
+  <script>
+    const form = document.getElementById('wishForm');
+    const successBox = document.getElementById('successBox');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wish = {
+        name: document.getElementById('senderName').value.trim(),
+        email: document.getElementById('senderEmail').value.trim(),
+        emoji: document.getElementById('wishEmoji').value,
+        message: document.getElementById('wishMessage').value.trim(),
+        date: new Date().toLocaleString()
+      };
+      if (!wish.name || !wish.message) {
+        alert('Please fill name and message');
+        return;
+      }
+
+      // Save to localStorage
+      const existing = JSON.parse(localStorage.getItem('ny2027_wishes') || '[]');
+      existing.push(wish);
+      localStorage.setItem('ny2027_wishes', JSON.stringify(existing));
+
+      successBox.classList.add('show');
+      form.reset();
+      alert(`🎉 Thank you ${wish.name}! Aapka wish mil gaya:\n\n"${wish.message}"`);
+      setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+    });
+  </script>
+</body>
+</html>
